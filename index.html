@@ -10,7 +10,11 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fresh Smile toothpaste">
 <meta property="og:description" content="Four toothpastes, one for every smile. Herbal, Sensitive, Mint gel and Classic.">
-<meta property="og:image" content="img/hero.jpg">
+<meta property="og:url" content="https://fresh-smile-gamma.vercel.app/">
+<meta property="og:image" content="https://fresh-smile-gamma.vercel.app/img/hero.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1100">
+<link rel="canonical" href="https://fresh-smile-gamma.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/c1.jpg">
@@ -252,8 +256,8 @@ $('#coForm').addEventListener('submit', e => {
   toast(`Thanks ${name}! Demo order ${no} for ${rs(t.tot)} placed.`);
 });
 
-// WhatsApp share: on Vercel use the site's own address, elsewhere the public shop link
-const siteUrl = /vercel\.app$/.test(location.hostname) ? location.origin + '/' : 'https://claude.ai/artifact/L3TjrWW9vihM44rG67xwUV';
+// WhatsApp share: always share the main Vercel address
+const siteUrl = 'https://fresh-smile-gamma.vercel.app/';
 const waText = `Fresh Smile toothpaste: Herbal, Sensitive Relief, Cool Mint Gel and Classic. 15% off with code SMILE15, free delivery over ₹299. Shop here: ${siteUrl}`;
 for (const a of [$('#waShare'), $('#waShare2')]) a.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
 

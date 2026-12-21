@@ -13,6 +13,8 @@ It is plain HTML with images, so there is no build step.
 
 ## Deploy to Vercel
 
+Live site: https://fresh-smile-gamma.vercel.app (deploys automatically on every push to main).
+
 Option 1, drag and drop: go to vercel.com/new, choose to deploy without Git, and upload this folder.
 
 Option 2, Vercel CLI, run from this folder:
