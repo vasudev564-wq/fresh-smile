@@ -11,9 +11,14 @@
 <meta property="og:title" content="Fresh Smile toothpaste">
 <meta property="og:description" content="Four toothpastes, one for every smile. Herbal, Sensitive, Mint gel and Classic.">
 <meta property="og:url" content="https://fresh-smile-gamma.vercel.app/">
-<meta property="og:image" content="https://fresh-smile-gamma.vercel.app/img/hero.jpg">
-<meta property="og:image:width" content="1600">
-<meta property="og:image:height" content="1100">
+<meta property="og:site_name" content="Fresh Smile">
+<meta property="og:image" content="https://fresh-smile-gamma.vercel.app/img/share.jpg">
+<meta property="og:image:secure_url" content="https://fresh-smile-gamma.vercel.app/img/share.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Fresh Smile Herbal, Sensitive, Mint gel and Classic toothpaste tubes">
+<meta name="twitter:image" content="https://fresh-smile-gamma.vercel.app/img/share.jpg">
 <link rel="canonical" href="https://fresh-smile-gamma.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -257,7 +262,7 @@ $('#coForm').addEventListener('submit', e => {
 });
 
 // WhatsApp share: always share the main Vercel address
-const siteUrl = 'https://fresh-smile-gamma.vercel.app/';
+const siteUrl = 'https://fresh-smile-gamma.vercel.app/?v=2';
 const waText = `Fresh Smile toothpaste: Herbal, Sensitive Relief, Cool Mint Gel and Classic. 15% off with code SMILE15, free delivery over ₹299. Shop here: ${siteUrl}`;
 for (const a of [$('#waShare'), $('#waShare2')]) a.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
 
