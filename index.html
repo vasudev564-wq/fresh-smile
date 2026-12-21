@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fresh Smile toothpaste</title>
+<meta name="claude:search" content="A short one-page shop for Fresh Smile toothpaste with four colour-coded pastes: herbal, sensitive, mint gel and classic. Visitors pick a size, add tubes to a cart, use an offer code and place a demo order. Bright yellow banner, white page and green, blue, teal and red product cards.">
+<meta name="description" content="Fresh Smile toothpaste: Herbal, Sensitive Relief, Cool Mint Gel and Classic Strong Teeth. Every tube has fluoride. Free delivery over ₹299.">
+<meta name="theme-color" content="#e1122b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fresh Smile toothpaste">
+<meta property="og:description" content="Four toothpastes, one for every smile. Herbal, Sensitive, Mint gel and Classic.">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/c1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#111,#f4f4f4);--mut:light-dark(#5b5b5b,#b9b9b9);--line:light-dark(#e7e7e7,#2c2c2c);--red:#e1122b;--sun:#ffdf5d;--btn:light-dark(#111,#fff);--btnink:light-dark(#fff,#111)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;cursor:pointer;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.05;margin:0;font-weight:900}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;border-radius:99px;border:2px solid var(--btn);background:var(--btn);color:var(--btnink);font-weight:800;text-decoration:none}
+.btn:hover{opacity:.88}
+
+.bar{background:var(--red);color:#fff;text-align:center;font-weight:800;font-size:14px;padding:9px 16px}
+.bar b{background:#fff;color:var(--red);padding:1px 8px;border-radius:6px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:23px;text-decoration:none;color:inherit}
+.cartbtn{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:transparent;border-radius:99px;padding:0 16px;height:44px;font-weight:800}
+.cartbtn b{background:var(--red);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+
+.hero{background:var(--sun);color:#111}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:10px;padding-top:24px;padding-bottom:24px}
+.dots{display:flex;gap:8px;margin-bottom:16px}.dots i{width:20px;height:20px;border-radius:99px}
+.hero h1{font-size:clamp(38px,5.4vw,62px)}
+.hero p{font-size:19px;max-width:26em;margin:16px 0 24px}
+.hero .btn{background:#111;border-color:#111;color:#fff;margin:0 10px 10px 0}
+.hero .btn.wa{background:#1fa855;border-color:#1fa855;gap:8px}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero img{order:-1}}
+
+#shop{padding:60px 0}
+#shop h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column;background:color-mix(in srgb,var(--c) 11%,var(--bg));border-radius:28px;padding:12px 12px 16px;border-top:6px solid var(--c)}
+.card>:not(img){margin-inline:6px}
+.card img{border-radius:20px;aspect-ratio:1;object-fit:cover;width:100%}
+.tag{align-self:flex-start;background:var(--c);color:#fff;font-weight:800;font-size:13px;padding:3px 12px;border-radius:99px;margin-top:14px}
+.card h3{font-size:22px;margin:8px 0 4px;line-height:1.15}
+.card p{margin:0 0 10px;color:var(--mut);font-size:15px}
+.price b{font-size:22px;color:var(--c)}.price s{color:var(--mut);margin-left:6px}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.sizes button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid color-mix(in srgb,var(--c) 35%,transparent);background:transparent;font-weight:800;font-size:14px}
+.sizes button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.card .btn{margin-top:auto;background:var(--c);border-color:var(--c);color:#fff}
+.note{font-size:13px;color:var(--mut);margin:22px 0 0}
+
+footer{background:#111;color:#ddd;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.dim{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;pointer-events:none;transition:.2s}.dim.on{opacity:1;pointer-events:auto}
+aside{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+aside.on{transform:none}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
+.x{background:transparent;border:0;font-size:30px;width:44px;height:44px}
+#items{flex:1;overflow:auto;padding:6px 20px}
+.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.it img{width:64px;height:64px;border-radius:12px}
+.it b{display:block;line-height:1.2}.it small{color:var(--mut)}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:34px;height:34px;border-radius:99px;border:2px solid var(--line);background:transparent;font-weight:900}
+.ft{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:9px}
+.ft .ln{display:flex;justify-content:space-between}.ft .tot{font-size:20px;font-weight:900}
+.promo{display:flex;gap:8px}.promo input{flex:1;height:44px;border-radius:99px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.promo .btn{min-height:44px;padding:0 18px}
+#pmsg{font-size:14px;font-weight:800;color:#0e9f6e;min-height:1.2em;margin:0}
+.empty{text-align:center;color:var(--mut);padding:40px 0}
+dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0009}
+dialog form{padding:24px;display:grid;gap:12px}
+dialog label{display:grid;gap:4px;font-weight:700;font-size:15px}
+dialog input,dialog textarea,dialog select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--btn);color:var(--btnink);padding:12px 20px;border-radius:99px;font-weight:800;z-index:60;transition:.25s;max-width:92vw;text-align:center}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<div class="bar">15% off with code <b>SMILE15</b> · Free delivery over ₹299</div>
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Fresh Smile home">
+      <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#e1122b"/><path d="M9 14c0-3 3-5 5-4s2 1 3 1 2-1 4-1 4 2 4 5c0 4-2 5-3 10-.3 1.5-2 1.5-2.3 0L17 20l-2.7 5c-.4 1.5-2 1.5-2.3 0-1-5-3-6-3-11z" fill="#fff"/></svg>
+      Fresh Smile
+    </a>
+    <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <div class="dots" aria-hidden="true"><i style="background:#2e9e44"></i><i style="background:#2f6fd6"></i><i style="background:#0c9f90"></i><i style="background:#e1122b"></i></div>
+      <h1>Toothpaste that makes you smile.</h1>
+      <p>Four pastes, one for every smile. Every tube has fluoride.</p>
+      <a class="btn" href="#shop">Shop now</a>
+      <a class="btn wa" id="waShare" href="https://wa.me/" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Share on WhatsApp</a>
+    </div>
+    <img src="img/hero.jpg" width="1600" height="1100" alt="Fresh Smile Herbal, Sensitive Relief, Cool Mint Gel and Classic Strong Teeth tubes on a yellow background">
+  </div>
+</div>
+
+<section id="shop">
+  <div class="wrap">
+    <h2>Choose your paste</h2>
+    <div class="grid" id="grid"></div>
+    <p class="note">Prices are sample content for this demo store.</p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Fresh Smile · <a id="waShare2" href="https://wa.me/" target="_blank" rel="noopener" style="color:#7ee2a8;font-weight:800">Share on WhatsApp</a></span><span>Demo store: no real orders or payments are taken.</span></div></footer>
+
+<div class="dim" id="dim"></div>
+<aside id="cart" aria-label="Shopping cart" aria-hidden="true">
+  <div class="hd"><h3 style="font-size:22px">Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div id="items"></div>
+  <div class="ft">
+    <div class="promo"><input id="promo" placeholder="Offer code" aria-label="Offer code"><button class="btn" id="applyPromo">Apply</button></div>
+    <p id="pmsg" aria-live="polite"></p>
+    <div class="ln"><span>Subtotal</span><span id="sub">₹0</span></div>
+    <div class="ln"><span>Discount</span><span id="disc">−₹0</span></div>
+    <div class="ln"><span>Delivery</span><span id="ship">₹0</span></div>
+    <div class="ln tot"><span>Total</span><span id="tot">₹0</span></div>
+    <button class="btn" id="checkout">Checkout</button>
+  </div>
+</aside>
+
+<dialog id="dlg">
+  <form id="coForm" method="dialog">
+    <div style="display:flex;justify-content:space-between;align-items:center"><h3 style="font-size:26px">Delivery details</h3><button type="button" class="x" id="closeDlg" aria-label="Close">×</button></div>
+    <label>Full name<input id="coName" required autocomplete="name"></label>
+    <div class="two">
+      <label>Phone<input id="coPhone" required type="tel" autocomplete="tel"></label>
+      <label>PIN code<input id="coPin" required inputmode="numeric" pattern="[0-9]{6}" autocomplete="postal-code"></label>
+    </div>
+    <label>Address<textarea id="coAddr" required rows="3" autocomplete="street-address"></textarea></label>
+    <label>Payment<select id="coPay"><option>Cash on delivery</option><option>UPI on delivery</option></select></label>
+    <p style="font-size:13px;color:var(--mut);margin:0">Demo store: nothing is sent or charged.</p>
+    <button class="btn" type="submit">Place order</button>
+  </form>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+const PRODUCTS = [
+  {id:'h1', type:'Herbal', c:'#2e9e44', name:'Herbal Neem & Clove', desc:'Neem and clove for healthy gums.', price:{'100 g':95,'150 g':135,'200 g':170}, mrp:110},
+  {id:'s1', type:'Sensitive', c:'#2f6fd6', name:'Sensitive Relief', desc:'Calms teeth that wince at hot and cold.', price:{'75 g':165,'100 g':210}, mrp:199},
+  {id:'g1', type:'Mint gel', c:'#0c9f90', name:'Cool Mint Gel', desc:'Clear peppermint gel, icy fresh breath.', price:{'80 g':75,'150 g':120}, mrp:90},
+  {id:'c1', type:'Classic', c:'#e1122b', name:'Classic Strong Teeth', desc:'Everyday cavity protection.', price:{'100 g':55,'150 g':80,'200 g':99}, mrp:65},
+];
+const P = Object.fromEntries(PRODUCTS.map(p => [p.id, p]));
+const pick = Object.fromEntries(PRODUCTS.map(p => [p.id, Object.keys(p.price)[0]]));
+
+function drawGrid() {
+  $('#grid').innerHTML = PRODUCTS.map(p => {
+    const sz = pick[p.id], price = p.price[sz], first = sz === Object.keys(p.price)[0];
+    return `<div class="card" style="--c:${p.c}">
+      <img src="img/${p.id}.jpg" width="800" height="800" alt="${p.name} toothpaste tube" loading="lazy">
+      <span class="tag">${p.type}</span><h3>${p.name}</h3><p>${p.desc}</p>
+      <div class="price"><b>${rs(price)}</b>${first ? `<s>${rs(p.mrp)}</s>` : ''}</div>
+      <div class="sizes" role="group" aria-label="Size">${Object.keys(p.price).map(k => `<button data-p="${p.id}" data-s="${k}" aria-pressed="${k===sz}">${k}</button>`).join('')}</div>
+      <button class="btn" data-add="${p.id}">Add to cart</button></div>`;
+  }).join('');
+}
+
+let cart = [], promo = '';
+try { const s = JSON.parse(localStorage.getItem('fs-cart') || '{}'); cart = (s.cart || []).filter(i => P[i.id] && P[i.id].price[i.size]); promo = s.promo || ''; } catch (e) {}
+const save = () => { try { localStorage.setItem('fs-cart', JSON.stringify({cart, promo})); } catch (e) {} };
+function totals() {
+  const sub = cart.reduce((a,i) => a + P[i.id].price[i.size] * i.q, 0);
+  const disc = promo === 'SMILE15' ? sub * .15 : 0;
+  const ship = sub === 0 || sub - disc >= 299 ? 0 : 40;
+  return {sub, disc, ship, tot: sub - disc + ship};
+}
+function drawCart() {
+  $('#count').textContent = cart.reduce((a,i) => a + i.q, 0);
+  $('#items').innerHTML = cart.length ? cart.map((i,k) => { const p = P[i.id]; return `<div class="it">
+    <img src="img/${p.id}.jpg" alt="" style="outline:3px solid ${p.c};outline-offset:2px">
+    <div><b>${p.name}</b><small>${i.size} · ${rs(p.price[i.size])}</small></div>
+    <div class="qty"><button data-d="${k}" aria-label="One less">−</button><span>${i.q}</span><button data-i="${k}" aria-label="One more">+</button></div></div>`; }).join('')
+    : '<p class="empty">Your cart is empty.</p>';
+  const t = totals();
+  $('#sub').textContent = rs(t.sub); $('#disc').textContent = '−' + rs(t.disc);
+  $('#ship').textContent = t.ship ? rs(t.ship) : 'Free'; $('#tot').textContent = rs(t.tot);
+  $('#pmsg').textContent = promo ? `Code ${promo} applied: 15% off` : '';
+  $('#checkout').disabled = !cart.length; $('#checkout').style.opacity = cart.length ? 1 : .4;
+  save();
+}
+function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2400); }
+const openCart = on => { $('#cart').classList.toggle('on', on); $('#dim').classList.toggle('on', on); $('#cart').setAttribute('aria-hidden', !on); if (on) $('#closeCart').focus(); };
+
+$('#grid').addEventListener('click', e => {
+  const s = e.target.closest('[data-s]');
+  if (s) { pick[s.dataset.p] = s.dataset.s; drawGrid(); return; }
+  const b = e.target.closest('[data-add]'); if (!b) return;
+  const id = b.dataset.add, size = pick[id];
+  const ex = cart.find(i => i.id === id && i.size === size);
+  ex ? ex.q++ : cart.push({id, size, q:1});
+  drawCart(); toast(`${P[id].name} (${size}) added to cart`);
+});
+$('#items').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.i) cart[b.dataset.i].q++;
+  if (b.dataset.d) { const k = +b.dataset.d; if (--cart[k].q <= 0) cart.splice(k,1); }
+  drawCart();
+});
+$('#openCart').addEventListener('click', () => openCart(true));
+$('#closeCart').addEventListener('click', () => openCart(false));
+$('#dim').addEventListener('click', () => openCart(false));
+addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
+$('#applyPromo').addEventListener('click', () => {
+  const c = $('#promo').value.trim().toUpperCase();
+  if (c === 'SMILE15') { promo = c; drawCart(); } else $('#pmsg').textContent = c ? 'That code is not valid.' : '';
+});
+
+const dlg = $('#dlg');
+$('#checkout').addEventListener('click', () => { if (cart.length) dlg.showModal(); });
+$('#closeDlg').addEventListener('click', () => dlg.close());
+$('#coForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = totals(), name = $('#coName').value.trim().split(' ')[0];
+  const no = 'FS' + Math.floor(100000 + Math.random() * 900000);
+  dlg.close(); openCart(false); cart = []; promo = ''; drawCart(); e.target.reset();
+  toast(`Thanks ${name}! Demo order ${no} for ${rs(t.tot)} placed.`);
+});
+
+// WhatsApp share: on Vercel use the site's own address, elsewhere the public shop link
+const siteUrl = /vercel\.app$/.test(location.hostname) ? location.origin + '/' : 'https://claude.ai/artifact/L3TjrWW9vihM44rG67xwUV';
+const waText = `Fresh Smile toothpaste: Herbal, Sensitive Relief, Cool Mint Gel and Classic. 15% off with code SMILE15, free delivery over ₹299. Shop here: ${siteUrl}`;
+for (const a of [$('#waShare'), $('#waShare2')]) a.href = 'https://wa.me/?text=' + encodeURIComponent(waText);
+
+drawGrid(); drawCart();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
