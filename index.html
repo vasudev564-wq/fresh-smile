@@ -180,7 +180,7 @@ const $ = s => document.querySelector(s);
 const rs = n => '₹' + Math.round(n).toLocaleString('en-IN');
 
 const PRODUCTS = [
-  {id:'h1', type:'Herbal', c:'#2e9e44', name:'Herbal Neem & Clove', desc:'Neem and clove for healthy gums.', price:{'100 g':95,'150 g':135,'200 g':170}, mrp:110},
+  {id:'h1', img:'h1-photo', type:'Herbal', c:'#2e9e44', name:'Herbal Neem & Clove', desc:'Neem and clove for healthy gums.', price:{'100 g':95,'150 g':135,'200 g':170}, mrp:110},
   {id:'s1', type:'Sensitive', c:'#2f6fd6', name:'Sensitive Relief', desc:'Calms teeth that wince at hot and cold.', price:{'75 g':165,'100 g':210}, mrp:199},
   {id:'g1', type:'Mint gel', c:'#0c9f90', name:'Cool Mint Gel', desc:'Clear peppermint gel, icy fresh breath.', price:{'80 g':75,'150 g':120}, mrp:90},
   {id:'c1', type:'Classic', c:'#e1122b', name:'Classic Strong Teeth', desc:'Everyday cavity protection.', price:{'100 g':55,'150 g':80,'200 g':99}, mrp:65},
@@ -192,7 +192,7 @@ function drawGrid() {
   $('#grid').innerHTML = PRODUCTS.map(p => {
     const sz = pick[p.id], price = p.price[sz], first = sz === Object.keys(p.price)[0];
     return `<div class="card" style="--c:${p.c}">
-      <img src="img/${p.id}.jpg" width="800" height="800" alt="${p.name} toothpaste tube" loading="lazy">
+      <img src="img/${p.img || p.id}.jpg" width="800" height="800" alt="${p.name} toothpaste tube" loading="lazy">
       <span class="tag">${p.type}</span><h3>${p.name}</h3><p>${p.desc}</p>
       <div class="price"><b>${rs(price)}</b>${first ? `<s>${rs(p.mrp)}</s>` : ''}</div>
       <div class="sizes" role="group" aria-label="Size">${Object.keys(p.price).map(k => `<button data-p="${p.id}" data-s="${k}" aria-pressed="${k===sz}">${k}</button>`).join('')}</div>
@@ -212,7 +212,7 @@ function totals() {
 function drawCart() {
   $('#count').textContent = cart.reduce((a,i) => a + i.q, 0);
   $('#items').innerHTML = cart.length ? cart.map((i,k) => { const p = P[i.id]; return `<div class="it">
-    <img src="img/${p.id}.jpg" alt="" style="outline:3px solid ${p.c};outline-offset:2px">
+    <img src="img/${p.img || p.id}.jpg" alt="" style="outline:3px solid ${p.c};outline-offset:2px">
     <div><b>${p.name}</b><small>${i.size} · ${rs(p.price[i.size])}</small></div>
     <div class="qty"><button data-d="${k}" aria-label="One less">−</button><span>${i.q}</span><button data-i="${k}" aria-label="One more">+</button></div></div>`; }).join('')
     : '<p class="empty">Your cart is empty.</p>';
