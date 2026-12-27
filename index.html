@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fresh Smile toothpaste</title>
-<meta name="claude:search" content="A short one-page shop for Fresh Smile toothpaste with four colour-coded pastes: herbal, sensitive, mint gel and classic. Visitors pick a size, add tubes to a cart, use an offer code and place a demo order. Bright yellow banner, white page and green, blue, teal and red product cards.">
+<meta name="claude:search" content="A short one-page shop for Fresh Smile toothpaste with four colour-coded pastes: herbal, sensitive, mint gel and classic. Visitors pick a size and add tubes to a cart that stays visible in the header and a bottom bar, with a Flipkart-style price breakdown, offer code and demo order. Bright yellow banner, white page and green, blue, teal and red product cards.">
 <meta name="description" content="Fresh Smile toothpaste: Herbal, Sensitive Relief, Cool Mint Gel and Classic Strong Teeth. Every tube has fluoride. Free delivery over ₹299.">
 <meta name="theme-color" content="#e1122b">
 <meta property="og:type" content="website">
@@ -45,8 +45,12 @@ h1,h2,h3{line-height:1.05;margin:0;font-weight:900}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:23px;text-decoration:none;color:inherit}
-.cartbtn{display:flex;align-items:center;gap:8px;border:2px solid var(--ink);background:transparent;border-radius:99px;padding:0 16px;height:44px;font-weight:800}
-.cartbtn b{background:var(--red);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.cartbtn{display:flex;align-items:center;gap:10px;border:0;background:var(--ink);color:var(--bg);border-radius:14px;padding:6px 16px 6px 12px;min-height:48px;font-weight:800;font-size:16px;cursor:pointer}
+.cartbtn .ic{position:relative;display:grid}
+.cartbtn b{position:absolute;top:-9px;right:-11px;background:var(--red);color:#fff;border:2px solid var(--ink);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:12px;padding:0 5px}
+.cartbtn b.pop{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.5)}}
+.cartbtn .lb{display:grid;text-align:left;line-height:1.1}.cartbtn .lb small{font-size:12px;font-weight:700;opacity:.75}
 
 .hero{background:var(--sun);color:#111}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:10px;padding-top:24px;padding-bottom:24px}
@@ -80,22 +84,46 @@ footer{background:#111;color:#ddd;padding:26px 0;font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 .dim{position:fixed;inset:0;background:#0008;z-index:40;opacity:0;pointer-events:none;transition:.2s}.dim.on{opacity:1;pointer-events:auto}
-aside{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--bg);z-index:50;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column}
+aside{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:#f1f3f6;z-index:50;transform:translateX(100%);transition:.25s;display:flex;flex-direction:column;box-shadow:-10px 0 30px #0003}
 aside.on{transform:none}
-.hd{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--line)}
-.x{background:transparent;border:0;font-size:30px;width:44px;height:44px}
-#items{flex:1;overflow:auto;padding:6px 20px}
-.it{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.it img{width:64px;height:64px;border-radius:12px}
-.it b{display:block;line-height:1.2}.it small{color:var(--mut)}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{width:34px;height:34px;border-radius:99px;border:2px solid var(--line);background:transparent;font-weight:900}
-.ft{padding:16px 20px;border-top:1px solid var(--line);display:grid;gap:9px}
-.ft .ln{display:flex;justify-content:space-between}.ft .tot{font-size:20px;font-weight:900}
-.promo{display:flex;gap:8px}.promo input{flex:1;height:44px;border-radius:99px;border:2px solid var(--line);padding:0 16px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
-.promo .btn{min-height:44px;padding:0 18px}
-#pmsg{font-size:14px;font-weight:800;color:#0e9f6e;min-height:1.2em;margin:0}
-.empty{text-align:center;color:var(--mut);padding:40px 0}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd h3{font-size:21px}.hd h3 span{color:var(--mut);font-weight:700;font-size:16px}
+.x{background:transparent;border:0;font-size:30px;width:44px;height:44px;cursor:pointer;color:inherit}
+.scroll{flex:1;overflow:auto;padding:10px;display:grid;gap:10px;align-content:start}
+.box{background:var(--bg);border-radius:14px;padding:14px 16px}
+.free{font-size:14px;font-weight:700}.free.ok{color:#0e8a4f}
+.meter{height:8px;border-radius:99px;background:#e3e6ea;margin-top:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#f6a700,#0e8a4f);border-radius:99px;transition:width .3s}
+#items{display:grid;gap:10px}
+.it{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;background:var(--bg);border-radius:14px;padding:14px;border-left:5px solid var(--c)}
+.it img{width:88px;height:88px;border-radius:12px;object-fit:cover}
+.it b{display:block;line-height:1.2;font-size:16px}.it small{color:var(--mut);font-size:13px}
+.it .pr{margin:4px 0 8px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.it .pr strong{font-size:18px}.it .pr s{color:var(--mut);font-size:14px}.it .pr em{color:#0e8a4f;font-style:normal;font-weight:800;font-size:14px}
+.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:99px}
+.qty button{width:34px;height:32px;border:0;background:transparent;font-weight:900;font-size:18px;cursor:pointer;color:inherit}
+.qty span{min-width:26px;text-align:center;font-weight:800}
+.rm{background:none;border:0;font-weight:800;font-size:14px;color:var(--mut);cursor:pointer;padding:6px 0}.rm:hover{color:var(--red)}
+.promo{display:flex;gap:8px}.promo input{flex:1;min-width:0;height:44px;border-radius:10px;border:2px solid var(--line);padding:0 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.promo .btn{min-height:44px;padding:0 18px;border-radius:10px}
+#pmsg:empty{display:none}#pmsg{font-size:14px;font-weight:800;color:#0e8a4f;min-height:1.2em;margin:8px 0 0}#pmsg.bad{color:var(--red)}
+.pd h4{font-size:14px;letter-spacing:.06em;color:var(--mut);padding-bottom:10px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:5px 0}.ln s{color:var(--mut);margin-right:6px}.g{color:#0e8a4f;font-weight:800}
+.ln.tot{font-size:19px;font-weight:900;border-top:1px dashed var(--line);margin-top:6px;padding-top:12px}
+.save{color:#0e8a4f;font-weight:800;border-top:1px solid var(--line);margin:10px 0 0;padding-top:10px}
+.ft{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--bg);box-shadow:0 -4px 14px #0001}
+.ft .sum{line-height:1.15}.ft .sum strong{font-size:22px;display:block}.ft .sum button{background:none;border:0;padding:0;color:#2f6fd6;font-weight:800;font-size:13px;cursor:pointer}
+#checkout{background:#fb641b;border-color:#fb641b;color:#fff;border-radius:10px;min-width:170px;font-size:17px}
+.empty{text-align:center;color:var(--mut);padding:40px 16px;background:var(--bg);border-radius:14px}
+.empty svg{opacity:.35;margin-bottom:8px}.empty .btn{margin-top:14px}
+
+/* always-visible cart bar */
+.cbar{position:fixed;left:50%;bottom:16px;z-index:30;transform:translate(-50%,160%);transition:.3s;display:flex;align-items:center;gap:14px;background:#111;color:#fff;border:0;border-radius:16px;padding:10px 10px 10px 18px;width:min(560px,calc(100% - 24px));box-shadow:0 10px 30px #0005;cursor:pointer;font:inherit;text-align:left}
+.cbar.on{transform:translate(-50%,0)}
+.cbar .t{flex:1;line-height:1.2}.cbar .t b{font-size:17px}.cbar .t small{display:block;opacity:.75;font-size:13px}
+.cbar .go{background:#fb641b;border-radius:10px;padding:11px 16px;font-weight:900;white-space:nowrap}
+body.hasbar footer{padding-bottom:100px}
+.incart{min-height:22px;display:flex;justify-content:center;gap:6px;margin-top:8px;font-size:14px;font-weight:800;color:var(--c)}
+.incart button{background:none;border:0;color:inherit;text-decoration:underline;font-weight:800;cursor:pointer;padding:0}
 dialog{border:0;border-radius:24px;padding:0;width:min(520px,94vw);background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:#0009}
 dialog form{padding:24px;display:grid;gap:12px}
@@ -103,7 +131,10 @@ dialog label{display:grid;gap:4px;font-weight:700;font-size:15px}
 dialog input,dialog textarea,dialog select{font:inherit;font-size:16px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--bg);color:var(--ink)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--btn);color:var(--btnink);padding:12px 20px;border-radius:99px;font-weight:800;z-index:60;transition:.25s;max-width:92vw;text-align:center}
-.toast.on{transform:translate(-50%,0)}
+.toast{opacity:0;pointer-events:none}.toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+body.hasbar .toast{bottom:96px}
+.toast{display:flex;align-items:center;gap:12px}.toast img{width:40px;height:40px;border-radius:8px}
+.toast button{background:#fb641b;color:#fff;border:0;border-radius:99px;padding:6px 14px;font-weight:800;cursor:pointer}
 </style>
 </head>
 <body>
@@ -115,7 +146,7 @@ dialog input,dialog textarea,dialog select{font:inherit;font-size:16px;border:2p
       <svg width="30" height="30" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#e1122b"/><path d="M9 14c0-3 3-5 5-4s2 1 3 1 2-1 4-1 4 2 4 5c0 4-2 5-3 10-.3 1.5-2 1.5-2.3 0L17 20l-2.7 5c-.4 1.5-2 1.5-2.3 0-1-5-3-6-3-11z" fill="#fff"/></svg>
       Fresh Smile
     </a>
-    <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+    <button class="cartbtn" id="openCart" aria-label="Open cart"><span class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.5L21.5 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><b id="count">0</b></span><span class="lb">Cart<small id="hdrTot">₹0</small></span></button>
   </div>
 </header>
 
@@ -146,18 +177,29 @@ dialog input,dialog textarea,dialog select{font:inherit;font-size:16px;border:2p
 
 <div class="dim" id="dim"></div>
 <aside id="cart" aria-label="Shopping cart" aria-hidden="true">
-  <div class="hd"><h3 style="font-size:22px">Your cart</h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
-  <div id="items"></div>
+  <div class="hd"><h3>My Cart <span id="cartN"></span></h3><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="scroll">
+    <div class="box" id="freeBox"><div class="free" id="freeMsg"></div><div class="meter"><i id="meter"></i></div></div>
+    <div id="items"></div>
+    <div class="box" id="promoBox">
+      <div class="promo"><input id="promo" placeholder="Offer code (try SMILE15)" aria-label="Offer code"><button class="btn" id="applyPromo">Apply</button></div>
+      <p id="pmsg" aria-live="polite"></p>
+    </div>
+    <div class="box pd" id="pd">
+      <h4>PRICE DETAILS</h4>
+      <div class="ln"><span id="priceLbl">Price</span><span><s id="mrpTot"></s><span id="sub">₹0</span></span></div>
+      <div class="ln"><span>Coupon discount</span><span class="g" id="disc">−₹0</span></div>
+      <div class="ln"><span>Delivery charges</span><span><s id="shipWas"></s><span id="ship">₹0</span></span></div>
+      <div class="ln tot"><span>Total amount</span><span id="tot">₹0</span></div>
+      <p class="save" id="saveMsg"></p>
+    </div>
+  </div>
   <div class="ft">
-    <div class="promo"><input id="promo" placeholder="Offer code" aria-label="Offer code"><button class="btn" id="applyPromo">Apply</button></div>
-    <p id="pmsg" aria-live="polite"></p>
-    <div class="ln"><span>Subtotal</span><span id="sub">₹0</span></div>
-    <div class="ln"><span>Discount</span><span id="disc">−₹0</span></div>
-    <div class="ln"><span>Delivery</span><span id="ship">₹0</span></div>
-    <div class="ln tot"><span>Total</span><span id="tot">₹0</span></div>
-    <button class="btn" id="checkout">Checkout</button>
+    <div class="sum"><strong id="ftTot">₹0</strong><button id="seePd">View price details</button></div>
+    <button class="btn" id="checkout">Place order</button>
   </div>
 </aside>
+<button class="cbar" id="cbar" aria-label="View cart"><span class="t"><b id="cbarN"></b><small id="cbarS"></small></span><span class="go">View cart →</span></button>
 
 <dialog id="dlg">
   <form id="coForm" method="dialog">
@@ -197,58 +239,88 @@ function drawGrid() {
       <span class="tag">${p.type}</span><h3>${p.name}</h3><p>${p.desc}</p>
       <div class="price"><b>${rs(price)}</b>${first ? `<s>${rs(p.mrp)}</s>` : ''}</div>
       <div class="sizes" role="group" aria-label="Size">${Object.keys(p.price).map(k => `<button data-p="${p.id}" data-s="${k}" aria-pressed="${k===sz}">${k}</button>`).join('')}</div>
-      <button class="btn" data-add="${p.id}">Add to cart</button></div>`;
+      <button class="btn" data-add="${p.id}">Add to cart</button>
+      <div class="incart">${inCart(p.id) ? `✓ ${inCart(p.id)} in cart · <button data-view>View cart</button>` : ''}</div></div>`;
   }).join('');
 }
 
 let cart = [], promo = '';
+const inCart = id => cart.filter(i => i.id === id).reduce((a,i) => a + i.q, 0);
+const mrpOf = (id, size) => size === Object.keys(P[id].price)[0] ? P[id].mrp : P[id].price[size];
 try { const s = JSON.parse(localStorage.getItem('fs-cart') || '{}'); cart = (s.cart || []).filter(i => P[i.id] && P[i.id].price[i.size]); promo = s.promo || ''; } catch (e) {}
 const save = () => { try { localStorage.setItem('fs-cart', JSON.stringify({cart, promo})); } catch (e) {} };
 function totals() {
   const sub = cart.reduce((a,i) => a + P[i.id].price[i.size] * i.q, 0);
   const disc = promo === 'SMILE15' ? sub * .15 : 0;
   const ship = sub === 0 || sub - disc >= 299 ? 0 : 40;
-  return {sub, disc, ship, tot: sub - disc + ship};
+  const mrp = cart.reduce((a,i) => a + mrpOf(i.id, i.size) * i.q, 0);
+  return {sub, disc, ship, mrp, tot: sub - disc + ship, n: cart.reduce((a,i) => a + i.q, 0)};
 }
 function drawCart() {
-  $('#count').textContent = cart.reduce((a,i) => a + i.q, 0);
-  $('#items').innerHTML = cart.length ? cart.map((i,k) => { const p = P[i.id]; return `<div class="it">
-    <img src="img/${p.img || p.id}.jpg" alt="" style="outline:3px solid ${p.c};outline-offset:2px">
-    <div><b>${p.name}</b><small>${i.size} · ${rs(p.price[i.size])}</small></div>
-    <div class="qty"><button data-d="${k}" aria-label="One less">−</button><span>${i.q}</span><button data-i="${k}" aria-label="One more">+</button></div></div>`; }).join('')
-    : '<p class="empty">Your cart is empty.</p>';
-  const t = totals();
+  const t = totals(), N = t.n + (t.n === 1 ? ' item' : ' items');
+  $('#count').textContent = t.n; $('#hdrTot').textContent = rs(t.tot);
+  $('#cartN').textContent = t.n ? `(${t.n})` : '';
+  $('#items').innerHTML = cart.length ? cart.map((i,k) => { const p = P[i.id], pr = p.price[i.size], m = mrpOf(i.id, i.size); return `<div class="it" style="--c:${p.c}">
+    <img src="img/${p.img || p.id}.jpg" alt="">
+    <div><b>${p.name}</b><small>${p.type} · ${i.size}</small>
+      <div class="pr"><strong>${rs(pr * i.q)}</strong>${m > pr ? `<s>${rs(m * i.q)}</s><em>${Math.round((m - pr) / m * 100)}% off</em>` : ''}</div>
+      <div class="row"><div class="qty"><button data-d="${k}" aria-label="One less">−</button><span>${i.q}</span><button data-i="${k}" aria-label="One more">+</button></div>
+      <button class="rm" data-r="${k}">REMOVE</button></div></div></div>`; }).join('')
+    : `<div class="empty"><svg width="70" height="70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3h3l2.4 11.2a2 2 0 0 0 2 1.6h8.4a2 2 0 0 0 2-1.5L21.5 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><p><b>Your cart is empty.</b><br>Add a paste to get started.</p><button class="btn" id="shopNow">Shop now</button></div>`;
+  for (const id of ['#freeBox','#promoBox','#pd']) $(id).hidden = !cart.length;
+  const left = 299 - (t.sub - t.disc);
+  $('#freeMsg').className = 'free' + (left <= 0 ? ' ok' : '');
+  $('#freeMsg').textContent = left <= 0 ? '✓ Yay! You get FREE delivery on this order.' : `Add ${rs(left)} more to get FREE delivery.`;
+  $('#meter').style.width = Math.min(100, (t.sub - t.disc) / 299 * 100) + '%';
+  $('#priceLbl').textContent = `Price (${N})`;
+  $('#mrpTot').textContent = t.mrp > t.sub ? rs(t.mrp) : '';
   $('#sub').textContent = rs(t.sub); $('#disc').textContent = '−' + rs(t.disc);
-  $('#ship').textContent = t.ship ? rs(t.ship) : 'Free'; $('#tot').textContent = rs(t.tot);
-  $('#pmsg').textContent = promo ? `Code ${promo} applied: 15% off` : '';
+  $('#ship').textContent = t.ship ? rs(t.ship) : 'Free'; $('#ship').className = t.ship ? '' : 'g';
+  $('#shipWas').textContent = t.ship ? '' : '₹40';
+  $('#tot').textContent = rs(t.tot); $('#ftTot').textContent = rs(t.tot);
+  const saved = t.mrp - t.sub + t.disc + (t.ship ? 0 : 40);
+  $('#saveMsg').textContent = `You will save ${rs(saved)} on this order`;
+  $('#pmsg').className = ''; $('#pmsg').textContent = promo ? `✓ Code ${promo} applied: 15% off` : '';
   $('#checkout').disabled = !cart.length; $('#checkout').style.opacity = cart.length ? 1 : .4;
+  $('#cbarN').textContent = `${N} · ${rs(t.tot)}`;
+  $('#cbarS').textContent = saved > 0 ? `You save ${rs(saved)}` : (t.ship ? `Add ${rs(left)} more for free delivery` : 'Free delivery');
+  barOn();
   save();
 }
-function toast(m) { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2400); }
-const openCart = on => { $('#cart').classList.toggle('on', on); $('#dim').classList.toggle('on', on); $('#cart').setAttribute('aria-hidden', !on); if (on) $('#closeCart').focus(); };
+function barOn() { const on = cart.length > 0 && !$('#cart').classList.contains('on'); $('#cbar').classList.toggle('on', on); document.body.classList.toggle('hasbar', on); }
+function toast(m, img) { const t = $('#toast'); t.textContent = m;
+  if (img) { t.insertAdjacentHTML('afterbegin', `<img src="${img}" alt="">`); t.insertAdjacentHTML('beforeend', '<button data-view>View cart</button>'); } t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), 2400); }
+const openCart = on => { $('#cart').classList.toggle('on', on); $('#dim').classList.toggle('on', on); $('#cart').setAttribute('aria-hidden', !on); barOn(); if (on) { $('#toast').classList.remove('on'); $('#closeCart').focus(); } };
 
 $('#grid').addEventListener('click', e => {
+  if (e.target.closest('[data-view]')) return openCart(true);
   const s = e.target.closest('[data-s]');
   if (s) { pick[s.dataset.p] = s.dataset.s; drawGrid(); return; }
   const b = e.target.closest('[data-add]'); if (!b) return;
   const id = b.dataset.add, size = pick[id];
   const ex = cart.find(i => i.id === id && i.size === size);
   ex ? ex.q++ : cart.push({id, size, q:1});
-  drawCart(); toast(`${P[id].name} (${size}) added to cart`);
+  drawCart(); drawGrid(); toast(`${P[id].name} (${size}) added to cart`, `img/${P[id].img || id}.jpg`);
+  const c = $('#count'); c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop');
 });
 $('#items').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.i) cart[b.dataset.i].q++;
+  if (b.id === 'shopNow') { openCart(false); return $('#shop').scrollIntoView({behavior:'smooth'}); }
   if (b.dataset.d) { const k = +b.dataset.d; if (--cart[k].q <= 0) cart.splice(k,1); }
-  drawCart();
+  if (b.dataset.r) cart.splice(+b.dataset.r, 1);
+  drawCart(); drawGrid();
 });
 $('#openCart').addEventListener('click', () => openCart(true));
+$('#cbar').addEventListener('click', () => openCart(true));
+$('#toast').addEventListener('click', e => { if (e.target.closest('[data-view]')) { $('#toast').classList.remove('on'); openCart(true); } });
+$('#seePd').addEventListener('click', () => $('#pd').scrollIntoView({behavior:'smooth'}));
 $('#closeCart').addEventListener('click', () => openCart(false));
 $('#dim').addEventListener('click', () => openCart(false));
 addEventListener('keydown', e => { if (e.key === 'Escape') openCart(false); });
 $('#applyPromo').addEventListener('click', () => {
   const c = $('#promo').value.trim().toUpperCase();
-  if (c === 'SMILE15') { promo = c; drawCart(); } else $('#pmsg').textContent = c ? 'That code is not valid.' : '';
+  if (c === 'SMILE15') { promo = c; drawCart(); } else { $('#pmsg').textContent = c ? 'That code is not valid.' : ''; $('#pmsg').className = 'bad'; }
 });
 
 const dlg = $('#dlg');
@@ -258,7 +330,7 @@ $('#coForm').addEventListener('submit', e => {
   e.preventDefault();
   const t = totals(), name = $('#coName').value.trim().split(' ')[0];
   const no = 'FS' + Math.floor(100000 + Math.random() * 900000);
-  dlg.close(); openCart(false); cart = []; promo = ''; drawCart(); e.target.reset();
+  dlg.close(); openCart(false); cart = []; promo = ''; drawCart(); drawGrid(); e.target.reset();
   toast(`Thanks ${name}! Demo order ${no} for ${rs(t.tot)} placed.`);
 });
 
